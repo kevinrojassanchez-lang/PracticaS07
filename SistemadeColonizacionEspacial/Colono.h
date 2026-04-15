@@ -12,11 +12,11 @@ namespace AgenciaMarciana {
         int id;
         std::string nombre;
         Especialidad especialidad;
-		double consumoO2;  // Consumo de oxigeno por dia
+		double consumoO2; 
         int productividad;
 
     public:
-        Colono(int _id, std::string _nombre, Especialidad _especialidad, double _consumoO2, int _productividad);
+        Colono(int _id, const std::string& _nombre, Especialidad _especialidad, double _consumoO2, int _productividad);
 
         // Metodos de acceso constantes
         int getId() const;
@@ -24,6 +24,7 @@ namespace AgenciaMarciana {
         double getConsumoO2() const;
         int getProductividad() const;
         std::string getNombre() const;
+		std::string especialidadToString() const;
     };
 }
 

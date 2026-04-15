@@ -8,35 +8,39 @@ namespace AgenciaMarciana {
     enum class TipoDomo { LABORATORIO, INGENIERIA, HABITAT };
 
     class Domo {
+
     private:
         int codigo;
         TipoDomo tipo;
         double capacidadO2;
-        int capacidadMaxColonoss;
+        int capacidadMaxColonos;
+
+        Colono** colonos;
         int cantidadActual;
         bool sellado;
-        Colono** colonos;  // Arreglo dinamico de punteros a colonos (Agregacion)
 
     public:
-        Domo(int _codigo, TipoDomo _tipo, double _capacidad02, int _capacidadMaxColonos);
+        Domo(int _codigo, TipoDomo _tipo, double _capacidadO2, int _capacidadMaxColonos);
         ~Domo();
 
-        // Reglas de negocio
-        bool esCompatible(Especialidad especialidad) const;
-        bool tieneEspacioYOxigeno(double consumoNuevo) const;
+        bool esCompatible(Especialidad eEspecialidad) const;
+        bool tieneEspacioYOxigeno(double nuevo) const;
         double calcularRatioO2() const;
 
-        // Gestion de colonos
-        bool admitirColono(Colono* nuevo);
-        Colono* extraerColono(int idBuscado);
-        void evacuarForzosamente(); // Sella y vacia
-
-        // Getters
+        bool admitirColono(Colono* colonoNuevo);
+        Colono* buscarColono(int idColonoBuscado) const;
+        Colono* extraerColono(int idColonoBuscado);
+        Colono** evacuarForzosamente(int& cantidadEvacuados);
+        Colono* obtenerColono(int index) const;
+        double getConsumoActual() const;
         int getCantidadActual() const;
         int getCapacidadMax() const;
+        double getCapacidadO2() const;
         bool estaSellado() const;
         TipoDomo getTipo() const;
+        int getCodigo() const;
     };
+
 }
 
 #endif
